@@ -1,0 +1,8 @@
+./ssl_sess.c:     *     ssl_get_new_session() in tls_process_client_hello().
+./ssl_sess.c:     * (b) statem_clnt.c calls ssl_get_new_session() before parsing
+./ssl_sess.c:int ssl_get_new_session(SSL_CONNECTION *s, int session)
+./statem/statem_clnt.c:            && !ssl_get_new_session(s, 0)) {
+./statem/statem_clnt.c:            if (!ssl_get_new_session(s, 0)) {
+./statem/statem_srvr.c:        if (!ssl_get_new_session(s, 1)) {
+./statem/statem_srvr.c:            if (!ssl_get_new_session(s, 1)) {
+./ssl_local.h:__owur int ssl_get_new_session(SSL_CONNECTION *s, int session);

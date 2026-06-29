@@ -1,0 +1,94 @@
+./openssl/crypto/bio/bss_sock.c:        ret = ktls_send_ctrl_message(b->num, record_type, in, inl);
+./openssl/crypto/bio/bss_sock.c:    case BIO_CTRL_GET_KTLS_SEND:
+./openssl/crypto/bio/bss_conn.c:        ret = ktls_send_ctrl_message(b->num, data->record_type, in, inl);
+./openssl/crypto/bio/bss_conn.c:    case BIO_CTRL_GET_KTLS_SEND:
+./openssl/include/openssl/bio.h.in: * # define BIO_CTRL_SET_KTLS_SEND                 72
+./openssl/include/openssl/bio.h.in: * # define BIO_CTRL_SET_KTLS_SEND_CTRL_MSG        74
+./openssl/include/openssl/bio.h.in:#define BIO_CTRL_GET_KTLS_SEND 73
+./openssl/include/openssl/bio.h.in:#define BIO_get_ktls_send(b) \
+./openssl/include/openssl/bio.h.in:    (BIO_ctrl(b, BIO_CTRL_GET_KTLS_SEND, 0, NULL) > 0)
+./openssl/include/openssl/bio.h.in:#define BIO_get_ktls_send(b) (0)
+./openssl/include/openssl/bio.h: * # define BIO_CTRL_SET_KTLS_SEND                 72
+./openssl/include/openssl/bio.h: * # define BIO_CTRL_SET_KTLS_SEND_CTRL_MSG        74
+./openssl/include/openssl/bio.h:#define BIO_CTRL_GET_KTLS_SEND 73
+./openssl/include/openssl/bio.h:#define BIO_get_ktls_send(b) \
+./openssl/include/openssl/bio.h:    (BIO_ctrl(b, BIO_CTRL_GET_KTLS_SEND, 0, NULL) > 0)
+./openssl/include/openssl/bio.h:#define BIO_get_ktls_send(b) (0)
+./openssl/include/internal/ktls.h:static ossl_inline int ktls_send_ctrl_message(int fd, unsigned char record_type,
+./openssl/include/internal/ktls.h:static ossl_inline ossl_ssize_t ktls_sendfile(int s, int fd, off_t off,
+./openssl/include/internal/ktls.h:static ossl_inline int ktls_send_ctrl_message(int fd, unsigned char record_type,
+./openssl/include/internal/ktls.h:static ossl_inline ossl_ssize_t ktls_sendfile(int s, int fd, off_t off, size_t size, int flags)
+./openssl/util/other.syms:BIO_get_ktls_send                       define
+./openssl/doc/html/man3/SSL_write.html:<p>SSL_sendfile() writes <b>size</b> bytes from offset <b>offset</b> in the file descriptor <b>fd</b> to the specified SSL connection <b>s</b>. This function provides efficient zero-copy semantics. SSL_sendfile() is available only when Kernel TLS is enabled, which can be checked by calling BIO_get_ktls_send(). It is provided here to allow users to maintain the same interface. The meaning of <b>flags</b> is platform dependent. Currently, under Linux it is ignored.</p>
+./openssl/doc/html/man3/BIO_ctrl.html:<p>BIO_ctrl, BIO_callback_ctrl, BIO_ptr_ctrl, BIO_int_ctrl, BIO_reset, BIO_seek, BIO_tell, BIO_flush, BIO_eof, BIO_set_close, BIO_get_close, BIO_pending, BIO_wpending, BIO_ctrl_pending, BIO_ctrl_wpending, BIO_get_info_callback, BIO_set_info_callback, BIO_info_cb, BIO_get_ktls_send, BIO_get_ktls_recv, BIO_set_conn_mode, BIO_get_conn_mode, BIO_set_tfo - BIO control operations</p>
+./openssl/doc/html/man3/BIO_ctrl.html:int BIO_get_ktls_send(BIO *b);
+./openssl/doc/html/man3/BIO_ctrl.html:<p>BIO_get_ktls_send() returns 1 if the BIO is using the Kernel TLS data-path for sending. Otherwise, it returns zero. BIO_get_ktls_recv() returns 1 if the BIO is using the Kernel TLS data-path for receiving. Otherwise, it returns zero.</p>
+./openssl/doc/html/man3/BIO_ctrl.html:<p>BIO_get_ktls_send() returns 1 if the BIO is using the Kernel TLS data-path for sending. Otherwise, it returns zero. BIO_get_ktls_recv() returns 1 if the BIO is using the Kernel TLS data-path for receiving. Otherwise, it returns zero.</p>
+./openssl/doc/html/man3/BIO_ctrl.html:<p>The BIO_get_ktls_send() and BIO_get_ktls_recv() macros were added in OpenSSL 3.0. They were modified to never return -1 in OpenSSL 3.0.4.</p>
+./openssl/doc/man3/SSL_write.pod:Kernel TLS is enabled, which can be checked by calling BIO_get_ktls_send().
+./openssl/doc/man3/BIO_ctrl.pod:BIO_get_info_callback, BIO_set_info_callback, BIO_info_cb, BIO_get_ktls_send,
+./openssl/doc/man3/BIO_ctrl.pod: int BIO_get_ktls_send(BIO *b);
+./openssl/doc/man3/BIO_ctrl.pod:BIO_get_ktls_send() returns 1 if the BIO is using the Kernel TLS data-path for
+./openssl/doc/man3/BIO_ctrl.pod:BIO_get_ktls_send() returns 1 if the BIO is using the Kernel TLS data-path for
+./openssl/doc/man3/BIO_ctrl.pod:The BIO_get_ktls_send() and BIO_get_ktls_recv() macros were added in
+./openssl/doc/man/man3/SSL_write.3:Kernel \s-1TLS\s0 is enabled, which can be checked by calling \fBBIO_get_ktls_send()\fR.
+./openssl/doc/man/man3/BIO_ctrl.3:BIO_get_info_callback, BIO_set_info_callback, BIO_info_cb, BIO_get_ktls_send,
+./openssl/doc/man/man3/BIO_ctrl.3:\& int BIO_get_ktls_send(BIO *b);
+./openssl/doc/man/man3/BIO_ctrl.3:\&\fBBIO_get_ktls_send()\fR returns 1 if the \s-1BIO\s0 is using the Kernel \s-1TLS\s0 data-path for
+./openssl/doc/man/man3/BIO_ctrl.3:\&\fBBIO_get_ktls_send()\fR returns 1 if the \s-1BIO\s0 is using the Kernel \s-1TLS\s0 data-path for
+./openssl/doc/man/man3/BIO_ctrl.3:The \fBBIO_get_ktls_send()\fR and \fBBIO_get_ktls_recv()\fR macros were added in
+./openssl/test/ssl_old_test.c:        if (BIO_get_ktls_send(SSL_get_wbio(s_ssl))
+./openssl/test/ssl_old_test.c:        else if (BIO_get_ktls_send(SSL_get_wbio(s_ssl)))
+./openssl/test/ssl_old_test.c:        if (BIO_get_ktls_send(SSL_get_wbio(c_ssl))
+./openssl/test/ssl_old_test.c:        else if (BIO_get_ktls_send(SSL_get_wbio(c_ssl)))
+./openssl/test/sslapitest.c:    if (!BIO_get_ktls_send(clientsc->wbio)) {
+./openssl/test/sslapitest.c:    if (!BIO_get_ktls_send(serversc->wbio)) {
+./openssl/test/sslapitest.c:        if (!TEST_false(BIO_get_ktls_send(clientsc->wbio)))
+./openssl/test/sslapitest.c:        if (BIO_get_ktls_send(clientsc->wbio))
+./openssl/test/sslapitest.c:        if (!TEST_false(BIO_get_ktls_send(serversc->wbio)))
+./openssl/test/sslapitest.c:        if (BIO_get_ktls_send(serversc->wbio))
+./openssl/test/sslapitest.c:        if (BIO_get_ktls_send(clientsc->rbio))
+./openssl/test/sslapitest.c:        if (BIO_get_ktls_send(serversc->rbio))
+./openssl/test/sslapitest.c:static int execute_test_ktls_sendfile(int tls_version, const char *cipher,
+./openssl/test/sslapitest.c:    if (!BIO_get_ktls_send(serversc->wbio)) {
+./openssl/test/sslapitest.c:    if (!BIO_get_ktls_send(bio_orig)) {
+./openssl/test/sslapitest.c:static int test_ktls_sendfile(int test)
+./openssl/test/sslapitest.c:    return execute_test_ktls_sendfile(cipher->tls_version, cipher->cipher,
+./openssl/test/sslapitest.c:    ADD_ALL_TESTS(test_ktls_sendfile, NUM_KTLS_TEST_CIPHERS * 2);
+./openssl/apps/s_client.c:    if (BIO_get_ktls_send(SSL_get_wbio(s)))
+./openssl/apps/s_server.c:    if (BIO_get_ktls_send(SSL_get_wbio(con)))
+./openssl/apps/s_server.c:            if (use_sendfile_for_req && !BIO_get_ktls_send(SSL_get_wbio(con))) {
+./openssl/ssl/ssl_lib.c:    if (!BIO_get_ktls_send(sc->wbio)) {
+./openssl/ssl/ssl_lib.c:        "can't call ktls_sendfile(), ktls disabled");
+./openssl/ssl/ssl_lib.c:    ret = ktls_sendfile(SSL_get_wfd(s), fd, offset, size, flags);
+./openssl/ssl/ssl_lib.c:                "ktls_sendfile failure");
+./openssl/ssl/ssl_lib.c:        if (sc->wbio != NULL && BIO_get_ktls_send(sc->wbio))
+./openssl/ssl/ssl_lib.c:    if (b == NULL || !BIO_get_ktls_send(b)) {
+./openssl/ssl/record/methods/tls_multib.c:        && !BIO_get_ktls_send(rl->bio)
+./tls_client_server/include/tlsserver.hpp:        size_t tls_send(const void *const buffer, const uint32_t &buflen, const TlsSocket &tlsclient);
+./tls_client_server/include/tlsclient.hpp:        size_t tls_send(const void *const buffer, const uint32_t &buflen);
+./tls_client_server/tests/test_tlsserver.cpp:    tlsserver.tls_send(data, dataSize, client);
+./tls_client_server/tests/test_tlsclient.cpp:        if (tlsclient.tls_send(testdata.c_str(), testdata.length()) > 0)
+./tls_client_server/src/tlsclient.cpp:    size_t TlsClient::tls_send(const void *const buffer, const uint32_t &buflen)
+./tls_client_server/src/tlsserver.cpp:    size_t TlsServer::tls_send(const void *const buffer, const uint32_t &buflen, const TlsSocket &tlsclient)
+./tls_client_server/apps/client.cpp:        size_t sent = tlsclient.tls_send(message.c_str(), message.length());
+./tls_client_server/README.md:        tlsserver.tls_send(data, dataSize, client);
+./tls_client_server/README.md:            if (tlsclient.tls_send(testdata.c_str(), testdata.length()) > 0)
+./openssl-install/include/openssl/bio.h: * # define BIO_CTRL_SET_KTLS_SEND                 72
+./openssl-install/include/openssl/bio.h: * # define BIO_CTRL_SET_KTLS_SEND_CTRL_MSG        74
+./openssl-install/include/openssl/bio.h:#define BIO_CTRL_GET_KTLS_SEND 73
+./openssl-install/include/openssl/bio.h:#define BIO_get_ktls_send(b) \
+./openssl-install/include/openssl/bio.h:    (BIO_ctrl(b, BIO_CTRL_GET_KTLS_SEND, 0, NULL) > 0)
+./openssl-install/include/openssl/bio.h:#define BIO_get_ktls_send(b) (0)
+./openssl-install/share/doc/openssl/html/man3/SSL_write.html:<p>SSL_sendfile() writes <b>size</b> bytes from offset <b>offset</b> in the file descriptor <b>fd</b> to the specified SSL connection <b>s</b>. This function provides efficient zero-copy semantics. SSL_sendfile() is available only when Kernel TLS is enabled, which can be checked by calling BIO_get_ktls_send(). It is provided here to allow users to maintain the same interface. The meaning of <b>flags</b> is platform dependent. Currently, under Linux it is ignored.</p>
+./openssl-install/share/doc/openssl/html/man3/BIO_ctrl.html:<p>BIO_ctrl, BIO_callback_ctrl, BIO_ptr_ctrl, BIO_int_ctrl, BIO_reset, BIO_seek, BIO_tell, BIO_flush, BIO_eof, BIO_set_close, BIO_get_close, BIO_pending, BIO_wpending, BIO_ctrl_pending, BIO_ctrl_wpending, BIO_get_info_callback, BIO_set_info_callback, BIO_info_cb, BIO_get_ktls_send, BIO_get_ktls_recv, BIO_set_conn_mode, BIO_get_conn_mode, BIO_set_tfo - BIO control operations</p>
+./openssl-install/share/doc/openssl/html/man3/BIO_ctrl.html:int BIO_get_ktls_send(BIO *b);
+./openssl-install/share/doc/openssl/html/man3/BIO_ctrl.html:<p>BIO_get_ktls_send() returns 1 if the BIO is using the Kernel TLS data-path for sending. Otherwise, it returns zero. BIO_get_ktls_recv() returns 1 if the BIO is using the Kernel TLS data-path for receiving. Otherwise, it returns zero.</p>
+./openssl-install/share/doc/openssl/html/man3/BIO_ctrl.html:<p>BIO_get_ktls_send() returns 1 if the BIO is using the Kernel TLS data-path for sending. Otherwise, it returns zero. BIO_get_ktls_recv() returns 1 if the BIO is using the Kernel TLS data-path for receiving. Otherwise, it returns zero.</p>
+./openssl-install/share/doc/openssl/html/man3/BIO_ctrl.html:<p>The BIO_get_ktls_send() and BIO_get_ktls_recv() macros were added in OpenSSL 3.0. They were modified to never return -1 in OpenSSL 3.0.4.</p>
+./openssl-install/share/man/man3/BIO_ctrl.3ossl:BIO_get_info_callback, BIO_set_info_callback, BIO_info_cb, BIO_get_ktls_send,
+./openssl-install/share/man/man3/BIO_ctrl.3ossl:\& int BIO_get_ktls_send(BIO *b);
+./openssl-install/share/man/man3/BIO_ctrl.3ossl:\&\fBBIO_get_ktls_send()\fR returns 1 if the \s-1BIO\s0 is using the Kernel \s-1TLS\s0 data-path for
+./openssl-install/share/man/man3/BIO_ctrl.3ossl:\&\fBBIO_get_ktls_send()\fR returns 1 if the \s-1BIO\s0 is using the Kernel \s-1TLS\s0 data-path for
+./openssl-install/share/man/man3/BIO_ctrl.3ossl:The \fBBIO_get_ktls_send()\fR and \fBBIO_get_ktls_recv()\fR macros were added in
+./openssl-install/share/man/man3/SSL_write.3ossl:Kernel \s-1TLS\s0 is enabled, which can be checked by calling \fBBIO_get_ktls_send()\fR.

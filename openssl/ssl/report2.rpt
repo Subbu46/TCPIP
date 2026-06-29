@@ -1,0 +1,14 @@
+./t1_enc.c:    if (!ssl_cipher_get_evp(SSL_CONNECTION_GET_CTX(s), s->session, &c, &hash,
+./ssl_txt.c:        if (!ssl_cipher_get_evp(NULL, x, NULL, NULL, NULL, NULL, &comp, 0))
+./s3_enc.c:    if (!ssl_cipher_get_evp(SSL_CONNECTION_GET_CTX(s), s->session, &c, &hash,
+./tls13_enc.c:    if (!ssl_cipher_get_evp(SSL_CONNECTION_GET_CTX(s), s->session, &c, &hash,
+./tls13_enc.c:            if (!ssl_cipher_get_evp_cipher(sctx, sslcipher, &cipher)) {
+./tls13_enc.c:                && (!ssl_cipher_get_evp_md_mac(sctx, sslcipher, &mac_md,
+./ssl_ciph.c:int ssl_cipher_get_evp_cipher(SSL_CTX *ctx, const SSL_CIPHER *sslc,
+./ssl_ciph.c:int ssl_cipher_get_evp_md_mac(SSL_CTX *ctx, const SSL_CIPHER *sslc,
+./ssl_ciph.c:int ssl_cipher_get_evp(SSL_CTX *ctx, const SSL_SESSION *s,
+./ssl_ciph.c:    if (!ssl_cipher_get_evp_cipher(ctx, c, enc))
+./ssl_ciph.c:    if (!ssl_cipher_get_evp_md_mac(ctx, c, md, mac_pkey_type,
+./ssl_local.h:__owur int ssl_cipher_get_evp_cipher(SSL_CTX *ctx, const SSL_CIPHER *sslc,
+./ssl_local.h:__owur int ssl_cipher_get_evp_md_mac(SSL_CTX *ctx, const SSL_CIPHER *sslc,
+./ssl_local.h:__owur int ssl_cipher_get_evp(SSL_CTX *ctxc, const SSL_SESSION *s,

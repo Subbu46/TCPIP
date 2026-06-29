@@ -1,0 +1,671 @@
+./quic/quic_port_local.h:    /* AES-256 GCM context for token encryption */
+./quic/quic_tls.c:        if (EVP_CIPHER_is_a(ciph, "AES-128-GCM")) {
+./quic/quic_tls.c:            suite_id = QRL_SUITE_AES128GCM;
+./quic/quic_tls.c:        } else if (EVP_CIPHER_is_a(ciph, "AES-256-GCM")) {
+./quic/quic_tls.c:            suite_id = QRL_SUITE_AES256GCM;
+./quic/quic_record_util.c:    /* Setup RX EL. Initial encryption always uses AES-128-GCM. */
+./quic/quic_record_util.c:            QRL_SUITE_AES128GCM,
+./quic/quic_record_util.c:            QRL_SUITE_AES128GCM,
+./quic/quic_record_util.c:static const struct suite_info suite_aes128gcm = {
+./quic/quic_record_util.c:    "AES-128-GCM",
+./quic/quic_record_util.c:    QUIC_HDR_PROT_CIPHER_AES_128,
+./quic/quic_record_util.c:static const struct suite_info suite_aes256gcm = {
+./quic/quic_record_util.c:    "AES-256-GCM",
+./quic/quic_record_util.c:    QUIC_HDR_PROT_CIPHER_AES_256,
+./quic/quic_record_util.c:    case QRL_SUITE_AES128GCM:
+./quic/quic_record_util.c:        return &suite_aes128gcm;
+./quic/quic_record_util.c:    case QRL_SUITE_AES256GCM:
+./quic/quic_record_util.c:        return &suite_aes256gcm;
+./quic/quic_wire_pkt.c:    case QUIC_HDR_PROT_CIPHER_AES_128:
+./quic/quic_wire_pkt.c:        cipher_name = "AES-128-ECB";
+./quic/quic_wire_pkt.c:    case QUIC_HDR_PROT_CIPHER_AES_256:
+./quic/quic_wire_pkt.c:        cipher_name = "AES-256-ECB";
+./quic/quic_wire_pkt.c:    if (hpr->cipher_id == QUIC_HDR_PROT_CIPHER_AES_128
+./quic/quic_wire_pkt.c:        || hpr->cipher_id == QUIC_HDR_PROT_CIPHER_AES_256) {
+./quic/quic_wire_pkt.c:    if ((cipher = EVP_CIPHER_fetch(libctx, "AES-128-GCM", propq)) == NULL) {
+./quic/quic_srtm.c:    /* Use AES-128-ECB as a permutation over 128-bit SRTs. */
+./quic/quic_srtm.c:    if ((ecb = EVP_CIPHER_fetch(libctx, "AES-128-ECB", propq)) == NULL)
+./quic/quic_srtm.c:     * We use AES-128-ECB as a permutation using a random key to facilitate
+./quic/quic_srtm.c:     * blinding for side-channel purposes. Encrypt the token as a single AES
+./quic/quic_port.c:                "AES-256-GCM", NULL))
+./quic/quic_port.c: * @brief Encrypts a validation token using AES-256-GCM
+./quic/quic_port.c: * @brief Decrypts a validation token using AES-256-GCM
+./t1_enc.c:                & (SSL_AES128CCM8 | SSL_AES256CCM8))
+./t1_trce.c:    { 0x002F, "TLS_RSA_WITH_AES_128_CBC_SHA" },
+./t1_trce.c:    { 0x0030, "TLS_DH_DSS_WITH_AES_128_CBC_SHA" },
+./t1_trce.c:    { 0x0031, "TLS_DH_RSA_WITH_AES_128_CBC_SHA" },
+./t1_trce.c:    { 0x0032, "TLS_DHE_DSS_WITH_AES_128_CBC_SHA" },
+./t1_trce.c:    { 0x0033, "TLS_DHE_RSA_WITH_AES_128_CBC_SHA" },
+./t1_trce.c:    { 0x0034, "TLS_DH_anon_WITH_AES_128_CBC_SHA" },
+./t1_trce.c:    { 0x0035, "TLS_RSA_WITH_AES_256_CBC_SHA" },
+./t1_trce.c:    { 0x0036, "TLS_DH_DSS_WITH_AES_256_CBC_SHA" },
+./t1_trce.c:    { 0x0037, "TLS_DH_RSA_WITH_AES_256_CBC_SHA" },
+./t1_trce.c:    { 0x0038, "TLS_DHE_DSS_WITH_AES_256_CBC_SHA" },
+./t1_trce.c:    { 0x0039, "TLS_DHE_RSA_WITH_AES_256_CBC_SHA" },
+./t1_trce.c:    { 0x003A, "TLS_DH_anon_WITH_AES_256_CBC_SHA" },
+./t1_trce.c:    { 0x003C, "TLS_RSA_WITH_AES_128_CBC_SHA256" },
+./t1_trce.c:    { 0x003D, "TLS_RSA_WITH_AES_256_CBC_SHA256" },
+./t1_trce.c:    { 0x003E, "TLS_DH_DSS_WITH_AES_128_CBC_SHA256" },
+./t1_trce.c:    { 0x003F, "TLS_DH_RSA_WITH_AES_128_CBC_SHA256" },
+./t1_trce.c:    { 0x0040, "TLS_DHE_DSS_WITH_AES_128_CBC_SHA256" },
+./t1_trce.c:    { 0x0067, "TLS_DHE_RSA_WITH_AES_128_CBC_SHA256" },
+./t1_trce.c:    { 0x0068, "TLS_DH_DSS_WITH_AES_256_CBC_SHA256" },
+./t1_trce.c:    { 0x0069, "TLS_DH_RSA_WITH_AES_256_CBC_SHA256" },
+./t1_trce.c:    { 0x006A, "TLS_DHE_DSS_WITH_AES_256_CBC_SHA256" },
+./t1_trce.c:    { 0x006B, "TLS_DHE_RSA_WITH_AES_256_CBC_SHA256" },
+./t1_trce.c:    { 0x006C, "TLS_DH_anon_WITH_AES_128_CBC_SHA256" },
+./t1_trce.c:    { 0x006D, "TLS_DH_anon_WITH_AES_256_CBC_SHA256" },
+./t1_trce.c:    { 0x008C, "TLS_PSK_WITH_AES_128_CBC_SHA" },
+./t1_trce.c:    { 0x008D, "TLS_PSK_WITH_AES_256_CBC_SHA" },
+./t1_trce.c:    { 0x0090, "TLS_DHE_PSK_WITH_AES_128_CBC_SHA" },
+./t1_trce.c:    { 0x0091, "TLS_DHE_PSK_WITH_AES_256_CBC_SHA" },
+./t1_trce.c:    { 0x0094, "TLS_RSA_PSK_WITH_AES_128_CBC_SHA" },
+./t1_trce.c:    { 0x0095, "TLS_RSA_PSK_WITH_AES_256_CBC_SHA" },
+./t1_trce.c:    { 0x009C, "TLS_RSA_WITH_AES_128_GCM_SHA256" },
+./t1_trce.c:    { 0x009D, "TLS_RSA_WITH_AES_256_GCM_SHA384" },
+./t1_trce.c:    { 0x009E, "TLS_DHE_RSA_WITH_AES_128_GCM_SHA256" },
+./t1_trce.c:    { 0x009F, "TLS_DHE_RSA_WITH_AES_256_GCM_SHA384" },
+./t1_trce.c:    { 0x00A0, "TLS_DH_RSA_WITH_AES_128_GCM_SHA256" },
+./t1_trce.c:    { 0x00A1, "TLS_DH_RSA_WITH_AES_256_GCM_SHA384" },
+./t1_trce.c:    { 0x00A2, "TLS_DHE_DSS_WITH_AES_128_GCM_SHA256" },
+./t1_trce.c:    { 0x00A3, "TLS_DHE_DSS_WITH_AES_256_GCM_SHA384" },
+./t1_trce.c:    { 0x00A4, "TLS_DH_DSS_WITH_AES_128_GCM_SHA256" },
+./t1_trce.c:    { 0x00A5, "TLS_DH_DSS_WITH_AES_256_GCM_SHA384" },
+./t1_trce.c:    { 0x00A6, "TLS_DH_anon_WITH_AES_128_GCM_SHA256" },
+./t1_trce.c:    { 0x00A7, "TLS_DH_anon_WITH_AES_256_GCM_SHA384" },
+./t1_trce.c:    { 0x00A8, "TLS_PSK_WITH_AES_128_GCM_SHA256" },
+./t1_trce.c:    { 0x00A9, "TLS_PSK_WITH_AES_256_GCM_SHA384" },
+./t1_trce.c:    { 0x00AA, "TLS_DHE_PSK_WITH_AES_128_GCM_SHA256" },
+./t1_trce.c:    { 0x00AB, "TLS_DHE_PSK_WITH_AES_256_GCM_SHA384" },
+./t1_trce.c:    { 0x00AC, "TLS_RSA_PSK_WITH_AES_128_GCM_SHA256" },
+./t1_trce.c:    { 0x00AD, "TLS_RSA_PSK_WITH_AES_256_GCM_SHA384" },
+./t1_trce.c:    { 0x00AE, "TLS_PSK_WITH_AES_128_CBC_SHA256" },
+./t1_trce.c:    { 0x00AF, "TLS_PSK_WITH_AES_256_CBC_SHA384" },
+./t1_trce.c:    { 0x00B2, "TLS_DHE_PSK_WITH_AES_128_CBC_SHA256" },
+./t1_trce.c:    { 0x00B3, "TLS_DHE_PSK_WITH_AES_256_CBC_SHA384" },
+./t1_trce.c:    { 0x00B6, "TLS_RSA_PSK_WITH_AES_128_CBC_SHA256" },
+./t1_trce.c:    { 0x00B7, "TLS_RSA_PSK_WITH_AES_256_CBC_SHA384" },
+./t1_trce.c:    { 0xC004, "TLS_ECDH_ECDSA_WITH_AES_128_CBC_SHA" },
+./t1_trce.c:    { 0xC005, "TLS_ECDH_ECDSA_WITH_AES_256_CBC_SHA" },
+./t1_trce.c:    { 0xC009, "TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA" },
+./t1_trce.c:    { 0xC00A, "TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA" },
+./t1_trce.c:    { 0xC00E, "TLS_ECDH_RSA_WITH_AES_128_CBC_SHA" },
+./t1_trce.c:    { 0xC00F, "TLS_ECDH_RSA_WITH_AES_256_CBC_SHA" },
+./t1_trce.c:    { 0xC013, "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA" },
+./t1_trce.c:    { 0xC014, "TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA" },
+./t1_trce.c:    { 0xC018, "TLS_ECDH_anon_WITH_AES_128_CBC_SHA" },
+./t1_trce.c:    { 0xC019, "TLS_ECDH_anon_WITH_AES_256_CBC_SHA" },
+./t1_trce.c:    { 0xC01D, "TLS_SRP_SHA_WITH_AES_128_CBC_SHA" },
+./t1_trce.c:    { 0xC01E, "TLS_SRP_SHA_RSA_WITH_AES_128_CBC_SHA" },
+./t1_trce.c:    { 0xC01F, "TLS_SRP_SHA_DSS_WITH_AES_128_CBC_SHA" },
+./t1_trce.c:    { 0xC020, "TLS_SRP_SHA_WITH_AES_256_CBC_SHA" },
+./t1_trce.c:    { 0xC021, "TLS_SRP_SHA_RSA_WITH_AES_256_CBC_SHA" },
+./t1_trce.c:    { 0xC022, "TLS_SRP_SHA_DSS_WITH_AES_256_CBC_SHA" },
+./t1_trce.c:    { 0xC023, "TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256" },
+./t1_trce.c:    { 0xC024, "TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA384" },
+./t1_trce.c:    { 0xC025, "TLS_ECDH_ECDSA_WITH_AES_128_CBC_SHA256" },
+./t1_trce.c:    { 0xC026, "TLS_ECDH_ECDSA_WITH_AES_256_CBC_SHA384" },
+./t1_trce.c:    { 0xC027, "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256" },
+./t1_trce.c:    { 0xC028, "TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384" },
+./t1_trce.c:    { 0xC029, "TLS_ECDH_RSA_WITH_AES_128_CBC_SHA256" },
+./t1_trce.c:    { 0xC02A, "TLS_ECDH_RSA_WITH_AES_256_CBC_SHA384" },
+./t1_trce.c:    { 0xC02B, "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256" },
+./t1_trce.c:    { 0xC02C, "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384" },
+./t1_trce.c:    { 0xC02D, "TLS_ECDH_ECDSA_WITH_AES_128_GCM_SHA256" },
+./t1_trce.c:    { 0xC02E, "TLS_ECDH_ECDSA_WITH_AES_256_GCM_SHA384" },
+./t1_trce.c:    { 0xC02F, "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256" },
+./t1_trce.c:    { 0xC030, "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384" },
+./t1_trce.c:    { 0xC031, "TLS_ECDH_RSA_WITH_AES_128_GCM_SHA256" },
+./t1_trce.c:    { 0xC032, "TLS_ECDH_RSA_WITH_AES_256_GCM_SHA384" },
+./t1_trce.c:    { 0xC035, "TLS_ECDHE_PSK_WITH_AES_128_CBC_SHA" },
+./t1_trce.c:    { 0xC036, "TLS_ECDHE_PSK_WITH_AES_256_CBC_SHA" },
+./t1_trce.c:    { 0xC037, "TLS_ECDHE_PSK_WITH_AES_128_CBC_SHA256" },
+./t1_trce.c:    { 0xC038, "TLS_ECDHE_PSK_WITH_AES_256_CBC_SHA384" },
+./t1_trce.c:    { 0xC09C, "TLS_RSA_WITH_AES_128_CCM" },
+./t1_trce.c:    { 0xC09D, "TLS_RSA_WITH_AES_256_CCM" },
+./t1_trce.c:    { 0xC09E, "TLS_DHE_RSA_WITH_AES_128_CCM" },
+./t1_trce.c:    { 0xC09F, "TLS_DHE_RSA_WITH_AES_256_CCM" },
+./t1_trce.c:    { 0xC0A0, "TLS_RSA_WITH_AES_128_CCM_8" },
+./t1_trce.c:    { 0xC0A1, "TLS_RSA_WITH_AES_256_CCM_8" },
+./t1_trce.c:    { 0xC0A2, "TLS_DHE_RSA_WITH_AES_128_CCM_8" },
+./t1_trce.c:    { 0xC0A3, "TLS_DHE_RSA_WITH_AES_256_CCM_8" },
+./t1_trce.c:    { 0xC0A4, "TLS_PSK_WITH_AES_128_CCM" },
+./t1_trce.c:    { 0xC0A5, "TLS_PSK_WITH_AES_256_CCM" },
+./t1_trce.c:    { 0xC0A6, "TLS_DHE_PSK_WITH_AES_128_CCM" },
+./t1_trce.c:    { 0xC0A7, "TLS_DHE_PSK_WITH_AES_256_CCM" },
+./t1_trce.c:    { 0xC0A8, "TLS_PSK_WITH_AES_128_CCM_8" },
+./t1_trce.c:    { 0xC0A9, "TLS_PSK_WITH_AES_256_CCM_8" },
+./t1_trce.c:    { 0xC0AA, "TLS_PSK_DHE_WITH_AES_128_CCM_8" },
+./t1_trce.c:    { 0xC0AB, "TLS_PSK_DHE_WITH_AES_256_CCM_8" },
+./t1_trce.c:    { 0xC0AC, "TLS_ECDHE_ECDSA_WITH_AES_128_CCM" },
+./t1_trce.c:    { 0xC0AD, "TLS_ECDHE_ECDSA_WITH_AES_256_CCM" },
+./t1_trce.c:    { 0xC0AE, "TLS_ECDHE_ECDSA_WITH_AES_128_CCM_8" },
+./t1_trce.c:    { 0xC0AF, "TLS_ECDHE_ECDSA_WITH_AES_256_CCM_8" },
+./t1_trce.c:    { 0x1301, "TLS_AES_128_GCM_SHA256" },
+./t1_trce.c:    { 0x1302, "TLS_AES_256_GCM_SHA384" },
+./t1_trce.c:    { 0x1304, "TLS_AES_128_CCM_SHA256" },
+./t1_trce.c:    { 0x1305, "TLS_AES_128_CCM_8_SHA256" },
+./ssl_lib.c:        || (RAND_priv_bytes_ex(libctx, ret->ext.secure->tick_aes_key,
+./ssl_lib.c:                sizeof(ret->ext.secure->tick_aes_key), 0)
+./d1_srtp.c:        "SRTP_AES128_CM_SHA1_80",
+./d1_srtp.c:        SRTP_AES128_CM_SHA1_80,
+./d1_srtp.c:        "SRTP_AES128_CM_SHA1_32",
+./d1_srtp.c:        SRTP_AES128_CM_SHA1_32,
+./d1_srtp.c:        "SRTP_AEAD_AES_128_GCM",
+./d1_srtp.c:        SRTP_AEAD_AES_128_GCM,
+./d1_srtp.c:        "SRTP_AEAD_AES_256_GCM",
+./d1_srtp.c:        SRTP_AEAD_AES_256_GCM,
+./d1_srtp.c:        "SRTP_DOUBLE_AEAD_AES_128_GCM_AEAD_AES_128_GCM",
+./d1_srtp.c:        SRTP_DOUBLE_AEAD_AES_128_GCM_AEAD_AES_128_GCM,
+./d1_srtp.c:        "SRTP_DOUBLE_AEAD_AES_256_GCM_AEAD_AES_256_GCM",
+./d1_srtp.c:        SRTP_DOUBLE_AEAD_AES_256_GCM_AEAD_AES_256_GCM,
+./tls13_enc.c:            if (algenc & (SSL_AES128CCM8 | SSL_AES256CCM8))
+./s3_lib.c:        TLS1_3_RFC_AES_128_GCM_SHA256,
+./s3_lib.c:        TLS1_3_RFC_AES_128_GCM_SHA256,
+./s3_lib.c:        TLS1_3_CK_AES_128_GCM_SHA256,
+./s3_lib.c:        SSL_AES128GCM,
+./s3_lib.c:        TLS1_3_RFC_AES_256_GCM_SHA384,
+./s3_lib.c:        TLS1_3_RFC_AES_256_GCM_SHA384,
+./s3_lib.c:        TLS1_3_CK_AES_256_GCM_SHA384,
+./s3_lib.c:        SSL_AES256GCM,
+./s3_lib.c:        TLS1_3_RFC_AES_128_CCM_SHA256,
+./s3_lib.c:        TLS1_3_RFC_AES_128_CCM_SHA256,
+./s3_lib.c:        TLS1_3_CK_AES_128_CCM_SHA256,
+./s3_lib.c:        SSL_AES128CCM,
+./s3_lib.c:        TLS1_3_RFC_AES_128_CCM_8_SHA256,
+./s3_lib.c:        TLS1_3_RFC_AES_128_CCM_8_SHA256,
+./s3_lib.c:        TLS1_3_CK_AES_128_CCM_8_SHA256,
+./s3_lib.c:        SSL_AES128CCM8,
+./s3_lib.c:        TLS1_TXT_RSA_WITH_AES_128_SHA,
+./s3_lib.c:        TLS1_RFC_RSA_WITH_AES_128_SHA,
+./s3_lib.c:        TLS1_CK_RSA_WITH_AES_128_SHA,
+./s3_lib.c:        SSL_AES128,
+./s3_lib.c:        TLS1_TXT_DHE_DSS_WITH_AES_128_SHA,
+./s3_lib.c:        TLS1_RFC_DHE_DSS_WITH_AES_128_SHA,
+./s3_lib.c:        TLS1_CK_DHE_DSS_WITH_AES_128_SHA,
+./s3_lib.c:        SSL_AES128,
+./s3_lib.c:        TLS1_TXT_DHE_RSA_WITH_AES_128_SHA,
+./s3_lib.c:        TLS1_RFC_DHE_RSA_WITH_AES_128_SHA,
+./s3_lib.c:        TLS1_CK_DHE_RSA_WITH_AES_128_SHA,
+./s3_lib.c:        SSL_AES128,
+./s3_lib.c:        TLS1_TXT_ADH_WITH_AES_128_SHA,
+./s3_lib.c:        TLS1_RFC_ADH_WITH_AES_128_SHA,
+./s3_lib.c:        TLS1_CK_ADH_WITH_AES_128_SHA,
+./s3_lib.c:        SSL_AES128,
+./s3_lib.c:        TLS1_TXT_RSA_WITH_AES_256_SHA,
+./s3_lib.c:        TLS1_RFC_RSA_WITH_AES_256_SHA,
+./s3_lib.c:        TLS1_CK_RSA_WITH_AES_256_SHA,
+./s3_lib.c:        SSL_AES256,
+./s3_lib.c:        TLS1_TXT_DHE_DSS_WITH_AES_256_SHA,
+./s3_lib.c:        TLS1_RFC_DHE_DSS_WITH_AES_256_SHA,
+./s3_lib.c:        TLS1_CK_DHE_DSS_WITH_AES_256_SHA,
+./s3_lib.c:        SSL_AES256,
+./s3_lib.c:        TLS1_TXT_DHE_RSA_WITH_AES_256_SHA,
+./s3_lib.c:        TLS1_RFC_DHE_RSA_WITH_AES_256_SHA,
+./s3_lib.c:        TLS1_CK_DHE_RSA_WITH_AES_256_SHA,
+./s3_lib.c:        SSL_AES256,
+./s3_lib.c:        TLS1_TXT_ADH_WITH_AES_256_SHA,
+./s3_lib.c:        TLS1_RFC_ADH_WITH_AES_256_SHA,
+./s3_lib.c:        TLS1_CK_ADH_WITH_AES_256_SHA,
+./s3_lib.c:        SSL_AES256,
+./s3_lib.c:        TLS1_TXT_RSA_WITH_AES_128_SHA256,
+./s3_lib.c:        TLS1_RFC_RSA_WITH_AES_128_SHA256,
+./s3_lib.c:        TLS1_CK_RSA_WITH_AES_128_SHA256,
+./s3_lib.c:        SSL_AES128,
+./s3_lib.c:        TLS1_TXT_RSA_WITH_AES_256_SHA256,
+./s3_lib.c:        TLS1_RFC_RSA_WITH_AES_256_SHA256,
+./s3_lib.c:        TLS1_CK_RSA_WITH_AES_256_SHA256,
+./s3_lib.c:        SSL_AES256,
+./s3_lib.c:        TLS1_TXT_DHE_DSS_WITH_AES_128_SHA256,
+./s3_lib.c:        TLS1_RFC_DHE_DSS_WITH_AES_128_SHA256,
+./s3_lib.c:        TLS1_CK_DHE_DSS_WITH_AES_128_SHA256,
+./s3_lib.c:        SSL_AES128,
+./s3_lib.c:        TLS1_TXT_DHE_RSA_WITH_AES_128_SHA256,
+./s3_lib.c:        TLS1_RFC_DHE_RSA_WITH_AES_128_SHA256,
+./s3_lib.c:        TLS1_CK_DHE_RSA_WITH_AES_128_SHA256,
+./s3_lib.c:        SSL_AES128,
+./s3_lib.c:        TLS1_TXT_DHE_DSS_WITH_AES_256_SHA256,
+./s3_lib.c:        TLS1_RFC_DHE_DSS_WITH_AES_256_SHA256,
+./s3_lib.c:        TLS1_CK_DHE_DSS_WITH_AES_256_SHA256,
+./s3_lib.c:        SSL_AES256,
+./s3_lib.c:        TLS1_TXT_DHE_RSA_WITH_AES_256_SHA256,
+./s3_lib.c:        TLS1_RFC_DHE_RSA_WITH_AES_256_SHA256,
+./s3_lib.c:        TLS1_CK_DHE_RSA_WITH_AES_256_SHA256,
+./s3_lib.c:        SSL_AES256,
+./s3_lib.c:        TLS1_TXT_ADH_WITH_AES_128_SHA256,
+./s3_lib.c:        TLS1_RFC_ADH_WITH_AES_128_SHA256,
+./s3_lib.c:        TLS1_CK_ADH_WITH_AES_128_SHA256,
+./s3_lib.c:        SSL_AES128,
+./s3_lib.c:        TLS1_TXT_ADH_WITH_AES_256_SHA256,
+./s3_lib.c:        TLS1_RFC_ADH_WITH_AES_256_SHA256,
+./s3_lib.c:        TLS1_CK_ADH_WITH_AES_256_SHA256,
+./s3_lib.c:        SSL_AES256,
+./s3_lib.c:        TLS1_TXT_RSA_WITH_AES_128_GCM_SHA256,
+./s3_lib.c:        TLS1_RFC_RSA_WITH_AES_128_GCM_SHA256,
+./s3_lib.c:        TLS1_CK_RSA_WITH_AES_128_GCM_SHA256,
+./s3_lib.c:        SSL_AES128GCM,
+./s3_lib.c:        TLS1_TXT_RSA_WITH_AES_256_GCM_SHA384,
+./s3_lib.c:        TLS1_RFC_RSA_WITH_AES_256_GCM_SHA384,
+./s3_lib.c:        TLS1_CK_RSA_WITH_AES_256_GCM_SHA384,
+./s3_lib.c:        SSL_AES256GCM,
+./s3_lib.c:        TLS1_TXT_DHE_RSA_WITH_AES_128_GCM_SHA256,
+./s3_lib.c:        TLS1_RFC_DHE_RSA_WITH_AES_128_GCM_SHA256,
+./s3_lib.c:        TLS1_CK_DHE_RSA_WITH_AES_128_GCM_SHA256,
+./s3_lib.c:        SSL_AES128GCM,
+./s3_lib.c:        TLS1_TXT_DHE_RSA_WITH_AES_256_GCM_SHA384,
+./s3_lib.c:        TLS1_RFC_DHE_RSA_WITH_AES_256_GCM_SHA384,
+./s3_lib.c:        TLS1_CK_DHE_RSA_WITH_AES_256_GCM_SHA384,
+./s3_lib.c:        SSL_AES256GCM,
+./s3_lib.c:        TLS1_TXT_DHE_DSS_WITH_AES_128_GCM_SHA256,
+./s3_lib.c:        TLS1_RFC_DHE_DSS_WITH_AES_128_GCM_SHA256,
+./s3_lib.c:        TLS1_CK_DHE_DSS_WITH_AES_128_GCM_SHA256,
+./s3_lib.c:        SSL_AES128GCM,
+./s3_lib.c:        TLS1_TXT_DHE_DSS_WITH_AES_256_GCM_SHA384,
+./s3_lib.c:        TLS1_RFC_DHE_DSS_WITH_AES_256_GCM_SHA384,
+./s3_lib.c:        TLS1_CK_DHE_DSS_WITH_AES_256_GCM_SHA384,
+./s3_lib.c:        SSL_AES256GCM,
+./s3_lib.c:        TLS1_TXT_ADH_WITH_AES_128_GCM_SHA256,
+./s3_lib.c:        TLS1_RFC_ADH_WITH_AES_128_GCM_SHA256,
+./s3_lib.c:        TLS1_CK_ADH_WITH_AES_128_GCM_SHA256,
+./s3_lib.c:        SSL_AES128GCM,
+./s3_lib.c:        TLS1_TXT_ADH_WITH_AES_256_GCM_SHA384,
+./s3_lib.c:        TLS1_RFC_ADH_WITH_AES_256_GCM_SHA384,
+./s3_lib.c:        TLS1_CK_ADH_WITH_AES_256_GCM_SHA384,
+./s3_lib.c:        SSL_AES256GCM,
+./s3_lib.c:        TLS1_TXT_RSA_WITH_AES_128_CCM,
+./s3_lib.c:        TLS1_RFC_RSA_WITH_AES_128_CCM,
+./s3_lib.c:        TLS1_CK_RSA_WITH_AES_128_CCM,
+./s3_lib.c:        SSL_AES128CCM,
+./s3_lib.c:        TLS1_TXT_RSA_WITH_AES_256_CCM,
+./s3_lib.c:        TLS1_RFC_RSA_WITH_AES_256_CCM,
+./s3_lib.c:        TLS1_CK_RSA_WITH_AES_256_CCM,
+./s3_lib.c:        SSL_AES256CCM,
+./s3_lib.c:        TLS1_TXT_DHE_RSA_WITH_AES_128_CCM,
+./s3_lib.c:        TLS1_RFC_DHE_RSA_WITH_AES_128_CCM,
+./s3_lib.c:        TLS1_CK_DHE_RSA_WITH_AES_128_CCM,
+./s3_lib.c:        SSL_AES128CCM,
+./s3_lib.c:        TLS1_TXT_DHE_RSA_WITH_AES_256_CCM,
+./s3_lib.c:        TLS1_RFC_DHE_RSA_WITH_AES_256_CCM,
+./s3_lib.c:        TLS1_CK_DHE_RSA_WITH_AES_256_CCM,
+./s3_lib.c:        SSL_AES256CCM,
+./s3_lib.c:        TLS1_TXT_RSA_WITH_AES_128_CCM_8,
+./s3_lib.c:        TLS1_RFC_RSA_WITH_AES_128_CCM_8,
+./s3_lib.c:        TLS1_CK_RSA_WITH_AES_128_CCM_8,
+./s3_lib.c:        SSL_AES128CCM8,
+./s3_lib.c:        TLS1_TXT_RSA_WITH_AES_256_CCM_8,
+./s3_lib.c:        TLS1_RFC_RSA_WITH_AES_256_CCM_8,
+./s3_lib.c:        TLS1_CK_RSA_WITH_AES_256_CCM_8,
+./s3_lib.c:        SSL_AES256CCM8,
+./s3_lib.c:        TLS1_TXT_DHE_RSA_WITH_AES_128_CCM_8,
+./s3_lib.c:        TLS1_RFC_DHE_RSA_WITH_AES_128_CCM_8,
+./s3_lib.c:        TLS1_CK_DHE_RSA_WITH_AES_128_CCM_8,
+./s3_lib.c:        SSL_AES128CCM8,
+./s3_lib.c:        TLS1_TXT_DHE_RSA_WITH_AES_256_CCM_8,
+./s3_lib.c:        TLS1_RFC_DHE_RSA_WITH_AES_256_CCM_8,
+./s3_lib.c:        TLS1_CK_DHE_RSA_WITH_AES_256_CCM_8,
+./s3_lib.c:        SSL_AES256CCM8,
+./s3_lib.c:        TLS1_TXT_PSK_WITH_AES_128_CCM,
+./s3_lib.c:        TLS1_RFC_PSK_WITH_AES_128_CCM,
+./s3_lib.c:        TLS1_CK_PSK_WITH_AES_128_CCM,
+./s3_lib.c:        SSL_AES128CCM,
+./s3_lib.c:        TLS1_TXT_PSK_WITH_AES_256_CCM,
+./s3_lib.c:        TLS1_RFC_PSK_WITH_AES_256_CCM,
+./s3_lib.c:        TLS1_CK_PSK_WITH_AES_256_CCM,
+./s3_lib.c:        SSL_AES256CCM,
+./s3_lib.c:        TLS1_TXT_DHE_PSK_WITH_AES_128_CCM,
+./s3_lib.c:        TLS1_RFC_DHE_PSK_WITH_AES_128_CCM,
+./s3_lib.c:        TLS1_CK_DHE_PSK_WITH_AES_128_CCM,
+./s3_lib.c:        SSL_AES128CCM,
+./s3_lib.c:        TLS1_TXT_DHE_PSK_WITH_AES_256_CCM,
+./s3_lib.c:        TLS1_RFC_DHE_PSK_WITH_AES_256_CCM,
+./s3_lib.c:        TLS1_CK_DHE_PSK_WITH_AES_256_CCM,
+./s3_lib.c:        SSL_AES256CCM,
+./s3_lib.c:        TLS1_TXT_PSK_WITH_AES_128_CCM_8,
+./s3_lib.c:        TLS1_RFC_PSK_WITH_AES_128_CCM_8,
+./s3_lib.c:        TLS1_CK_PSK_WITH_AES_128_CCM_8,
+./s3_lib.c:        SSL_AES128CCM8,
+./s3_lib.c:        TLS1_TXT_PSK_WITH_AES_256_CCM_8,
+./s3_lib.c:        TLS1_RFC_PSK_WITH_AES_256_CCM_8,
+./s3_lib.c:        TLS1_CK_PSK_WITH_AES_256_CCM_8,
+./s3_lib.c:        SSL_AES256CCM8,
+./s3_lib.c:        TLS1_TXT_DHE_PSK_WITH_AES_128_CCM_8,
+./s3_lib.c:        TLS1_RFC_DHE_PSK_WITH_AES_128_CCM_8,
+./s3_lib.c:        TLS1_CK_DHE_PSK_WITH_AES_128_CCM_8,
+./s3_lib.c:        SSL_AES128CCM8,
+./s3_lib.c:        TLS1_TXT_DHE_PSK_WITH_AES_256_CCM_8,
+./s3_lib.c:        TLS1_RFC_DHE_PSK_WITH_AES_256_CCM_8,
+./s3_lib.c:        TLS1_CK_DHE_PSK_WITH_AES_256_CCM_8,
+./s3_lib.c:        SSL_AES256CCM8,
+./s3_lib.c:        TLS1_TXT_ECDHE_ECDSA_WITH_AES_128_CCM,
+./s3_lib.c:        TLS1_RFC_ECDHE_ECDSA_WITH_AES_128_CCM,
+./s3_lib.c:        TLS1_CK_ECDHE_ECDSA_WITH_AES_128_CCM,
+./s3_lib.c:        SSL_AES128CCM,
+./s3_lib.c:        TLS1_TXT_ECDHE_ECDSA_WITH_AES_256_CCM,
+./s3_lib.c:        TLS1_RFC_ECDHE_ECDSA_WITH_AES_256_CCM,
+./s3_lib.c:        TLS1_CK_ECDHE_ECDSA_WITH_AES_256_CCM,
+./s3_lib.c:        SSL_AES256CCM,
+./s3_lib.c:        TLS1_TXT_ECDHE_ECDSA_WITH_AES_128_CCM_8,
+./s3_lib.c:        TLS1_RFC_ECDHE_ECDSA_WITH_AES_128_CCM_8,
+./s3_lib.c:        TLS1_CK_ECDHE_ECDSA_WITH_AES_128_CCM_8,
+./s3_lib.c:        SSL_AES128CCM8,
+./s3_lib.c:        TLS1_TXT_ECDHE_ECDSA_WITH_AES_256_CCM_8,
+./s3_lib.c:        TLS1_RFC_ECDHE_ECDSA_WITH_AES_256_CCM_8,
+./s3_lib.c:        TLS1_CK_ECDHE_ECDSA_WITH_AES_256_CCM_8,
+./s3_lib.c:        SSL_AES256CCM8,
+./s3_lib.c:        TLS1_TXT_ECDHE_ECDSA_WITH_AES_128_CBC_SHA,
+./s3_lib.c:        TLS1_RFC_ECDHE_ECDSA_WITH_AES_128_CBC_SHA,
+./s3_lib.c:        TLS1_CK_ECDHE_ECDSA_WITH_AES_128_CBC_SHA,
+./s3_lib.c:        SSL_AES128,
+./s3_lib.c:        TLS1_TXT_ECDHE_ECDSA_WITH_AES_256_CBC_SHA,
+./s3_lib.c:        TLS1_RFC_ECDHE_ECDSA_WITH_AES_256_CBC_SHA,
+./s3_lib.c:        TLS1_CK_ECDHE_ECDSA_WITH_AES_256_CBC_SHA,
+./s3_lib.c:        SSL_AES256,
+./s3_lib.c:        TLS1_TXT_ECDHE_RSA_WITH_AES_128_CBC_SHA,
+./s3_lib.c:        TLS1_RFC_ECDHE_RSA_WITH_AES_128_CBC_SHA,
+./s3_lib.c:        TLS1_CK_ECDHE_RSA_WITH_AES_128_CBC_SHA,
+./s3_lib.c:        SSL_AES128,
+./s3_lib.c:        TLS1_TXT_ECDHE_RSA_WITH_AES_256_CBC_SHA,
+./s3_lib.c:        TLS1_RFC_ECDHE_RSA_WITH_AES_256_CBC_SHA,
+./s3_lib.c:        TLS1_CK_ECDHE_RSA_WITH_AES_256_CBC_SHA,
+./s3_lib.c:        SSL_AES256,
+./s3_lib.c:        TLS1_TXT_ECDH_anon_WITH_AES_128_CBC_SHA,
+./s3_lib.c:        TLS1_RFC_ECDH_anon_WITH_AES_128_CBC_SHA,
+./s3_lib.c:        TLS1_CK_ECDH_anon_WITH_AES_128_CBC_SHA,
+./s3_lib.c:        SSL_AES128,
+./s3_lib.c:        TLS1_TXT_ECDH_anon_WITH_AES_256_CBC_SHA,
+./s3_lib.c:        TLS1_RFC_ECDH_anon_WITH_AES_256_CBC_SHA,
+./s3_lib.c:        TLS1_CK_ECDH_anon_WITH_AES_256_CBC_SHA,
+./s3_lib.c:        SSL_AES256,
+./s3_lib.c:        TLS1_TXT_ECDHE_ECDSA_WITH_AES_128_SHA256,
+./s3_lib.c:        TLS1_RFC_ECDHE_ECDSA_WITH_AES_128_SHA256,
+./s3_lib.c:        TLS1_CK_ECDHE_ECDSA_WITH_AES_128_SHA256,
+./s3_lib.c:        SSL_AES128,
+./s3_lib.c:        TLS1_TXT_ECDHE_ECDSA_WITH_AES_256_SHA384,
+./s3_lib.c:        TLS1_RFC_ECDHE_ECDSA_WITH_AES_256_SHA384,
+./s3_lib.c:        TLS1_CK_ECDHE_ECDSA_WITH_AES_256_SHA384,
+./s3_lib.c:        SSL_AES256,
+./s3_lib.c:        TLS1_TXT_ECDHE_RSA_WITH_AES_128_SHA256,
+./s3_lib.c:        TLS1_RFC_ECDHE_RSA_WITH_AES_128_SHA256,
+./s3_lib.c:        TLS1_CK_ECDHE_RSA_WITH_AES_128_SHA256,
+./s3_lib.c:        SSL_AES128,
+./s3_lib.c:        TLS1_TXT_ECDHE_RSA_WITH_AES_256_SHA384,
+./s3_lib.c:        TLS1_RFC_ECDHE_RSA_WITH_AES_256_SHA384,
+./s3_lib.c:        TLS1_CK_ECDHE_RSA_WITH_AES_256_SHA384,
+./s3_lib.c:        SSL_AES256,
+./s3_lib.c:        TLS1_TXT_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,
+./s3_lib.c:        TLS1_RFC_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,
+./s3_lib.c:        TLS1_CK_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,
+./s3_lib.c:        SSL_AES128GCM,
+./s3_lib.c:        TLS1_TXT_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,
+./s3_lib.c:        TLS1_RFC_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,
+./s3_lib.c:        TLS1_CK_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,
+./s3_lib.c:        SSL_AES256GCM,
+./s3_lib.c:        TLS1_TXT_ECDHE_RSA_WITH_AES_128_GCM_SHA256,
+./s3_lib.c:        TLS1_RFC_ECDHE_RSA_WITH_AES_128_GCM_SHA256,
+./s3_lib.c:        TLS1_CK_ECDHE_RSA_WITH_AES_128_GCM_SHA256,
+./s3_lib.c:        SSL_AES128GCM,
+./s3_lib.c:        TLS1_TXT_ECDHE_RSA_WITH_AES_256_GCM_SHA384,
+./s3_lib.c:        TLS1_RFC_ECDHE_RSA_WITH_AES_256_GCM_SHA384,
+./s3_lib.c:        TLS1_CK_ECDHE_RSA_WITH_AES_256_GCM_SHA384,
+./s3_lib.c:        SSL_AES256GCM,
+./s3_lib.c:        TLS1_TXT_PSK_WITH_AES_128_CBC_SHA,
+./s3_lib.c:        TLS1_RFC_PSK_WITH_AES_128_CBC_SHA,
+./s3_lib.c:        TLS1_CK_PSK_WITH_AES_128_CBC_SHA,
+./s3_lib.c:        SSL_AES128,
+./s3_lib.c:        TLS1_TXT_PSK_WITH_AES_256_CBC_SHA,
+./s3_lib.c:        TLS1_RFC_PSK_WITH_AES_256_CBC_SHA,
+./s3_lib.c:        TLS1_CK_PSK_WITH_AES_256_CBC_SHA,
+./s3_lib.c:        SSL_AES256,
+./s3_lib.c:        TLS1_TXT_DHE_PSK_WITH_AES_128_CBC_SHA,
+./s3_lib.c:        TLS1_RFC_DHE_PSK_WITH_AES_128_CBC_SHA,
+./s3_lib.c:        TLS1_CK_DHE_PSK_WITH_AES_128_CBC_SHA,
+./s3_lib.c:        SSL_AES128,
+./s3_lib.c:        TLS1_TXT_DHE_PSK_WITH_AES_256_CBC_SHA,
+./s3_lib.c:        TLS1_RFC_DHE_PSK_WITH_AES_256_CBC_SHA,
+./s3_lib.c:        TLS1_CK_DHE_PSK_WITH_AES_256_CBC_SHA,
+./s3_lib.c:        SSL_AES256,
+./s3_lib.c:        TLS1_TXT_RSA_PSK_WITH_AES_128_CBC_SHA,
+./s3_lib.c:        TLS1_RFC_RSA_PSK_WITH_AES_128_CBC_SHA,
+./s3_lib.c:        TLS1_CK_RSA_PSK_WITH_AES_128_CBC_SHA,
+./s3_lib.c:        SSL_AES128,
+./s3_lib.c:        TLS1_TXT_RSA_PSK_WITH_AES_256_CBC_SHA,
+./s3_lib.c:        TLS1_RFC_RSA_PSK_WITH_AES_256_CBC_SHA,
+./s3_lib.c:        TLS1_CK_RSA_PSK_WITH_AES_256_CBC_SHA,
+./s3_lib.c:        SSL_AES256,
+./s3_lib.c:        TLS1_TXT_PSK_WITH_AES_128_GCM_SHA256,
+./s3_lib.c:        TLS1_RFC_PSK_WITH_AES_128_GCM_SHA256,
+./s3_lib.c:        TLS1_CK_PSK_WITH_AES_128_GCM_SHA256,
+./s3_lib.c:        SSL_AES128GCM,
+./s3_lib.c:        TLS1_TXT_PSK_WITH_AES_256_GCM_SHA384,
+./s3_lib.c:        TLS1_RFC_PSK_WITH_AES_256_GCM_SHA384,
+./s3_lib.c:        TLS1_CK_PSK_WITH_AES_256_GCM_SHA384,
+./s3_lib.c:        SSL_AES256GCM,
+./s3_lib.c:        TLS1_TXT_DHE_PSK_WITH_AES_128_GCM_SHA256,
+./s3_lib.c:        TLS1_RFC_DHE_PSK_WITH_AES_128_GCM_SHA256,
+./s3_lib.c:        TLS1_CK_DHE_PSK_WITH_AES_128_GCM_SHA256,
+./s3_lib.c:        SSL_AES128GCM,
+./s3_lib.c:        TLS1_TXT_DHE_PSK_WITH_AES_256_GCM_SHA384,
+./s3_lib.c:        TLS1_RFC_DHE_PSK_WITH_AES_256_GCM_SHA384,
+./s3_lib.c:        TLS1_CK_DHE_PSK_WITH_AES_256_GCM_SHA384,
+./s3_lib.c:        SSL_AES256GCM,
+./s3_lib.c:        TLS1_TXT_RSA_PSK_WITH_AES_128_GCM_SHA256,
+./s3_lib.c:        TLS1_RFC_RSA_PSK_WITH_AES_128_GCM_SHA256,
+./s3_lib.c:        TLS1_CK_RSA_PSK_WITH_AES_128_GCM_SHA256,
+./s3_lib.c:        SSL_AES128GCM,
+./s3_lib.c:        TLS1_TXT_RSA_PSK_WITH_AES_256_GCM_SHA384,
+./s3_lib.c:        TLS1_RFC_RSA_PSK_WITH_AES_256_GCM_SHA384,
+./s3_lib.c:        TLS1_CK_RSA_PSK_WITH_AES_256_GCM_SHA384,
+./s3_lib.c:        SSL_AES256GCM,
+./s3_lib.c:        TLS1_TXT_PSK_WITH_AES_128_CBC_SHA256,
+./s3_lib.c:        TLS1_RFC_PSK_WITH_AES_128_CBC_SHA256,
+./s3_lib.c:        TLS1_CK_PSK_WITH_AES_128_CBC_SHA256,
+./s3_lib.c:        SSL_AES128,
+./s3_lib.c:        TLS1_TXT_PSK_WITH_AES_256_CBC_SHA384,
+./s3_lib.c:        TLS1_RFC_PSK_WITH_AES_256_CBC_SHA384,
+./s3_lib.c:        TLS1_CK_PSK_WITH_AES_256_CBC_SHA384,
+./s3_lib.c:        SSL_AES256,
+./s3_lib.c:        TLS1_TXT_DHE_PSK_WITH_AES_128_CBC_SHA256,
+./s3_lib.c:        TLS1_RFC_DHE_PSK_WITH_AES_128_CBC_SHA256,
+./s3_lib.c:        TLS1_CK_DHE_PSK_WITH_AES_128_CBC_SHA256,
+./s3_lib.c:        SSL_AES128,
+./s3_lib.c:        TLS1_TXT_DHE_PSK_WITH_AES_256_CBC_SHA384,
+./s3_lib.c:        TLS1_RFC_DHE_PSK_WITH_AES_256_CBC_SHA384,
+./s3_lib.c:        TLS1_CK_DHE_PSK_WITH_AES_256_CBC_SHA384,
+./s3_lib.c:        SSL_AES256,
+./s3_lib.c:        TLS1_TXT_RSA_PSK_WITH_AES_128_CBC_SHA256,
+./s3_lib.c:        TLS1_RFC_RSA_PSK_WITH_AES_128_CBC_SHA256,
+./s3_lib.c:        TLS1_CK_RSA_PSK_WITH_AES_128_CBC_SHA256,
+./s3_lib.c:        SSL_AES128,
+./s3_lib.c:        TLS1_TXT_RSA_PSK_WITH_AES_256_CBC_SHA384,
+./s3_lib.c:        TLS1_RFC_RSA_PSK_WITH_AES_256_CBC_SHA384,
+./s3_lib.c:        TLS1_CK_RSA_PSK_WITH_AES_256_CBC_SHA384,
+./s3_lib.c:        SSL_AES256,
+./s3_lib.c:        TLS1_TXT_ECDHE_PSK_WITH_AES_128_CBC_SHA,
+./s3_lib.c:        TLS1_RFC_ECDHE_PSK_WITH_AES_128_CBC_SHA,
+./s3_lib.c:        TLS1_CK_ECDHE_PSK_WITH_AES_128_CBC_SHA,
+./s3_lib.c:        SSL_AES128,
+./s3_lib.c:        TLS1_TXT_ECDHE_PSK_WITH_AES_256_CBC_SHA,
+./s3_lib.c:        TLS1_RFC_ECDHE_PSK_WITH_AES_256_CBC_SHA,
+./s3_lib.c:        TLS1_CK_ECDHE_PSK_WITH_AES_256_CBC_SHA,
+./s3_lib.c:        SSL_AES256,
+./s3_lib.c:        TLS1_TXT_ECDHE_PSK_WITH_AES_128_CBC_SHA256,
+./s3_lib.c:        TLS1_RFC_ECDHE_PSK_WITH_AES_128_CBC_SHA256,
+./s3_lib.c:        TLS1_CK_ECDHE_PSK_WITH_AES_128_CBC_SHA256,
+./s3_lib.c:        SSL_AES128,
+./s3_lib.c:        TLS1_TXT_ECDHE_PSK_WITH_AES_256_CBC_SHA384,
+./s3_lib.c:        TLS1_RFC_ECDHE_PSK_WITH_AES_256_CBC_SHA384,
+./s3_lib.c:        TLS1_CK_ECDHE_PSK_WITH_AES_256_CBC_SHA384,
+./s3_lib.c:        SSL_AES256,
+./s3_lib.c:        TLS1_TXT_SRP_SHA_WITH_AES_128_CBC_SHA,
+./s3_lib.c:        TLS1_RFC_SRP_SHA_WITH_AES_128_CBC_SHA,
+./s3_lib.c:        TLS1_CK_SRP_SHA_WITH_AES_128_CBC_SHA,
+./s3_lib.c:        SSL_AES128,
+./s3_lib.c:        TLS1_TXT_SRP_SHA_RSA_WITH_AES_128_CBC_SHA,
+./s3_lib.c:        TLS1_RFC_SRP_SHA_RSA_WITH_AES_128_CBC_SHA,
+./s3_lib.c:        TLS1_CK_SRP_SHA_RSA_WITH_AES_128_CBC_SHA,
+./s3_lib.c:        SSL_AES128,
+./s3_lib.c:        TLS1_TXT_SRP_SHA_DSS_WITH_AES_128_CBC_SHA,
+./s3_lib.c:        TLS1_RFC_SRP_SHA_DSS_WITH_AES_128_CBC_SHA,
+./s3_lib.c:        TLS1_CK_SRP_SHA_DSS_WITH_AES_128_CBC_SHA,
+./s3_lib.c:        SSL_AES128,
+./s3_lib.c:        TLS1_TXT_SRP_SHA_WITH_AES_256_CBC_SHA,
+./s3_lib.c:        TLS1_RFC_SRP_SHA_WITH_AES_256_CBC_SHA,
+./s3_lib.c:        TLS1_CK_SRP_SHA_WITH_AES_256_CBC_SHA,
+./s3_lib.c:        SSL_AES256,
+./s3_lib.c:        TLS1_TXT_SRP_SHA_RSA_WITH_AES_256_CBC_SHA,
+./s3_lib.c:        TLS1_RFC_SRP_SHA_RSA_WITH_AES_256_CBC_SHA,
+./s3_lib.c:        TLS1_CK_SRP_SHA_RSA_WITH_AES_256_CBC_SHA,
+./s3_lib.c:        SSL_AES256,
+./s3_lib.c:        TLS1_TXT_SRP_SHA_DSS_WITH_AES_256_CBC_SHA,
+./s3_lib.c:        TLS1_RFC_SRP_SHA_DSS_WITH_AES_256_CBC_SHA,
+./s3_lib.c:        TLS1_CK_SRP_SHA_DSS_WITH_AES_256_CBC_SHA,
+./s3_lib.c:        SSL_AES256,
+./s3_lib.c:        long tick_keylen = (sizeof(ctx->ext.tick_key_name) + sizeof(ctx->ext.secure->tick_hmac_key) + sizeof(ctx->ext.secure->tick_aes_key));
+./s3_lib.c:            memcpy(ctx->ext.secure->tick_aes_key,
+./s3_lib.c:                sizeof(ctx->ext.secure->tick_aes_key));
+./s3_lib.c:                ctx->ext.secure->tick_aes_key,
+./s3_lib.c:                sizeof(ctx->ext.secure->tick_aes_key));
+./statem/extensions_clnt.c:            const unsigned char tls13_aes128gcmsha256_id[] = { 0x13, 0x01 };
+./statem/extensions_clnt.c:                tls13_aes128gcmsha256_id);
+./statem/statem_srvr.c:        EVP_CIPHER *cipher = EVP_CIPHER_fetch(sctx->libctx, "AES-256-CBC",
+./statem/statem_srvr.c:                tctx->ext.secure->tick_aes_key, iv)
+./statem/extensions_srvr.c:                const unsigned char tls13_aes128gcmsha256_id[] = { 0x13, 0x01 };
+./statem/extensions_srvr.c:                    tls13_aes128gcmsha256_id);
+./ssl_ciph.c:    { SSL_AES128, NID_aes_128_cbc }, /* SSL_ENC_AES128_IDX 6 */
+./ssl_ciph.c:    { SSL_AES256, NID_aes_256_cbc }, /* SSL_ENC_AES256_IDX 7 */
+./ssl_ciph.c:    { SSL_AES128GCM, NID_aes_128_gcm }, /* SSL_ENC_AES128GCM_IDX 12 */
+./ssl_ciph.c:    { SSL_AES256GCM, NID_aes_256_gcm }, /* SSL_ENC_AES256GCM_IDX 13 */
+./ssl_ciph.c:    { SSL_AES128CCM, NID_aes_128_ccm }, /* SSL_ENC_AES128CCM_IDX 14 */
+./ssl_ciph.c:    { SSL_AES256CCM, NID_aes_256_ccm }, /* SSL_ENC_AES256CCM_IDX 15 */
+./ssl_ciph.c:    { SSL_AES128CCM8, NID_aes_128_ccm }, /* SSL_ENC_AES128CCM8_IDX 16 */
+./ssl_ciph.c:    { SSL_AES256CCM8, NID_aes_256_ccm }, /* SSL_ENC_AES256CCM8_IDX 17 */
+./ssl_ciph.c:    { 0, SSL_TXT_AES128, NULL, 0, 0, 0,
+./ssl_ciph.c:        SSL_AES128 | SSL_AES128GCM | SSL_AES128CCM | SSL_AES128CCM8 },
+./ssl_ciph.c:    { 0, SSL_TXT_AES256, NULL, 0, 0, 0,
+./ssl_ciph.c:        SSL_AES256 | SSL_AES256GCM | SSL_AES256CCM | SSL_AES256CCM8 },
+./ssl_ciph.c:    { 0, SSL_TXT_AES, NULL, 0, 0, 0, SSL_AES },
+./ssl_ciph.c:    { 0, SSL_TXT_AES_GCM, NULL, 0, 0, 0, SSL_AES128GCM | SSL_AES256GCM },
+./ssl_ciph.c:    { 0, SSL_TXT_AES_CCM, NULL, 0, 0, 0,
+./ssl_ciph.c:        SSL_AES128CCM | SSL_AES256CCM | SSL_AES128CCM8 | SSL_AES256CCM8 },
+./ssl_ciph.c:    { 0, SSL_TXT_AES_CCM_8, NULL, 0, 0, 0, SSL_AES128CCM8 | SSL_AES256CCM8 },
+./ssl_ciph.c:        else if (c->algorithm_enc == SSL_AES128
+./ssl_ciph.c:                NID_aes_128_cbc_hmac_sha1,
+./ssl_ciph.c:        else if (c->algorithm_enc == SSL_AES256
+./ssl_ciph.c:                NID_aes_256_cbc_hmac_sha1,
+./ssl_ciph.c:        else if (c->algorithm_enc == SSL_AES128
+./ssl_ciph.c:                NID_aes_128_cbc_hmac_sha256,
+./ssl_ciph.c:        else if (c->algorithm_enc == SSL_AES256
+./ssl_ciph.c:                NID_aes_256_cbc_hmac_sha256,
+./ssl_ciph.c:            *prule_str = "ECDHE-ECDSA-AES256-GCM-SHA384";
+./ssl_ciph.c:            *prule_str = "ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384";
+./ssl_ciph.c:        *prule_str = "ECDHE-ECDSA-AES128-GCM-SHA256";
+./ssl_ciph.c:        *prule_str = "ECDHE-ECDSA-AES256-GCM-SHA384";
+./ssl_ciph.c:    ssl_cipher_apply_rule(0, 0, 0, SSL_AESGCM, 0, 0, 0, CIPHER_ADD, -1,
+./ssl_ciph.c:     * ...and generally, our preferred cipher is AES.
+./ssl_ciph.c:    ssl_cipher_apply_rule(0, 0, 0, SSL_AES ^ SSL_AESGCM, 0, 0, 0, CIPHER_ADD,
+./ssl_ciph.c:     * 3) AES > rest
+./ssl_ciph.c:    case SSL_AES128:
+./ssl_ciph.c:        enc = "AES(128)";
+./ssl_ciph.c:    case SSL_AES256:
+./ssl_ciph.c:        enc = "AES(256)";
+./ssl_ciph.c:    case SSL_AES128GCM:
+./ssl_ciph.c:        enc = "AESGCM(128)";
+./ssl_ciph.c:    case SSL_AES256GCM:
+./ssl_ciph.c:        enc = "AESGCM(256)";
+./ssl_ciph.c:    case SSL_AES128CCM:
+./ssl_ciph.c:        enc = "AESCCM(128)";
+./ssl_ciph.c:    case SSL_AES256CCM:
+./ssl_ciph.c:        enc = "AESCCM(256)";
+./ssl_ciph.c:    case SSL_AES128CCM8:
+./ssl_ciph.c:        enc = "AESCCM8(128)";
+./ssl_ciph.c:    case SSL_AES256CCM8:
+./ssl_ciph.c:        enc = "AESCCM8(256)";
+./ssl_ciph.c:    if (c->algorithm_enc & (SSL_AESGCM | SSL_ARIAGCM)) {
+./ssl_ciph.c:    } else if (c->algorithm_enc & (SSL_AES128CCM | SSL_AES256CCM)) {
+./ssl_ciph.c:    } else if (c->algorithm_enc & (SSL_AES128CCM8 | SSL_AES256CCM8)) {
+./ssl_ciph.c:    return "TLS_AES_256_GCM_SHA384:"
+./ssl_ciph.c:           "TLS_AES_128_GCM_SHA256";
+./record/build.info:  $AESDEF_x86=AES_ASM
+./record/build.info:  $AESDEF_x86_64=AES_ASM
+./record/build.info:  IF[$AESDEF_{- $target{asm_arch} -}]
+./record/build.info:    $AESDEF=$AESDEF_{- $target{asm_arch} -}
+./record/build.info:DEFINE[../../libssl]=$AESDEF
+./record/methods/ktls_meth.c:    if (EVP_CIPHER_is_a(c, "AES-128-GCM")
+./record/methods/ktls_meth.c:        || EVP_CIPHER_is_a(c, "AES-256-GCM")
+./record/methods/ktls_meth.c:    if (!EVP_CIPHER_is_a(c, "AES-128-CBC")
+./record/methods/ktls_meth.c:        && !EVP_CIPHER_is_a(c, "AES-256-CBC"))
+./record/methods/ktls_meth.c:    if (EVP_CIPHER_is_a(c, "AES-128-GCM")
+./record/methods/ktls_meth.c:        || EVP_CIPHER_is_a(c, "AES-256-GCM")) {
+./record/methods/ktls_meth.c:        crypto_info->cipher_algorithm = CRYPTO_AES_NIST_GCM_16;
+./record/methods/ktls_meth.c:        if (EVP_CIPHER_is_a(c, "AES-128-CBC") || EVP_CIPHER_is_a(c, "AES-256-CBC")) {
+./record/methods/ktls_meth.c:        crypto_info->cipher_algorithm = CRYPTO_AES_CBC;
+./record/methods/ktls_meth.c:     * Check that cipher is AES_GCM_128, AES_GCM_256, AES_CCM_128
+./record/methods/ktls_meth.c:#ifdef OPENSSL_KTLS_AES_CCM_128
+./record/methods/ktls_meth.c:    if (EVP_CIPHER_is_a(c, "AES-128-CCM")) {
+./record/methods/ktls_meth.c:#ifdef OPENSSL_KTLS_AES_GCM_128
+./record/methods/ktls_meth.c:            || EVP_CIPHER_is_a(c, "AES-128-GCM")
+./record/methods/ktls_meth.c:#ifdef OPENSSL_KTLS_AES_GCM_256
+./record/methods/ktls_meth.c:            || EVP_CIPHER_is_a(c, "AES-256-GCM")
+./record/methods/ktls_meth.c:            eiv = iv + TLS_CIPHER_AES_GCM_128_SALT_SIZE;
+./record/methods/ktls_meth.c:#ifdef OPENSSL_KTLS_AES_GCM_128
+./record/methods/ktls_meth.c:    case NID_aes_128_gcm:
+./record/methods/ktls_meth.c:        if (!ossl_assert(TLS_CIPHER_AES_GCM_128_SALT_SIZE
+./record/methods/ktls_meth.c:            || !ossl_assert(TLS_CIPHER_AES_GCM_128_IV_SIZE
+./record/methods/ktls_meth.c:        crypto_info->gcm128.info.cipher_type = TLS_CIPHER_AES_GCM_128;
+./record/methods/ktls_meth.c:        memcpy(crypto_info->gcm128.iv, eiv, TLS_CIPHER_AES_GCM_128_IV_SIZE);
+./record/methods/ktls_meth.c:        memcpy(crypto_info->gcm128.salt, iv, TLS_CIPHER_AES_GCM_128_SALT_SIZE);
+./record/methods/ktls_meth.c:            TLS_CIPHER_AES_GCM_128_REC_SEQ_SIZE);
+./record/methods/ktls_meth.c:#ifdef OPENSSL_KTLS_AES_GCM_256
+./record/methods/ktls_meth.c:    case NID_aes_256_gcm:
+./record/methods/ktls_meth.c:        if (!ossl_assert(TLS_CIPHER_AES_GCM_256_SALT_SIZE
+./record/methods/ktls_meth.c:            || !ossl_assert(TLS_CIPHER_AES_GCM_256_IV_SIZE
+./record/methods/ktls_meth.c:        crypto_info->gcm256.info.cipher_type = TLS_CIPHER_AES_GCM_256;
+./record/methods/ktls_meth.c:        memcpy(crypto_info->gcm256.iv, eiv, TLS_CIPHER_AES_GCM_256_IV_SIZE);
+./record/methods/ktls_meth.c:        memcpy(crypto_info->gcm256.salt, iv, TLS_CIPHER_AES_GCM_256_SALT_SIZE);
+./record/methods/ktls_meth.c:            TLS_CIPHER_AES_GCM_256_REC_SEQ_SIZE);
+./record/methods/ktls_meth.c:#ifdef OPENSSL_KTLS_AES_CCM_128
+./record/methods/ktls_meth.c:    case NID_aes_128_ccm:
+./record/methods/ktls_meth.c:        if (!ossl_assert(TLS_CIPHER_AES_CCM_128_SALT_SIZE
+./record/methods/ktls_meth.c:            || !ossl_assert(TLS_CIPHER_AES_CCM_128_IV_SIZE
+./record/methods/ktls_meth.c:        crypto_info->ccm128.info.cipher_type = TLS_CIPHER_AES_CCM_128;
+./record/methods/ktls_meth.c:        memcpy(crypto_info->ccm128.iv, eiv, TLS_CIPHER_AES_CCM_128_IV_SIZE);
+./record/methods/ktls_meth.c:        memcpy(crypto_info->ccm128.salt, iv, TLS_CIPHER_AES_CCM_128_SALT_SIZE);
+./record/methods/ktls_meth.c:            TLS_CIPHER_AES_CCM_128_REC_SEQ_SIZE);
+./record/methods/tls_multib.c:    || !(defined(AES_ASM) && (defined(__x86_64) || defined(__x86_64__) || defined(_M_AMD64) || defined(_M_X64)))
+./ssl_local.h:#define SSL_AES128 0x00000040U
+./ssl_local.h:#define SSL_AES256 0x00000080U
+./ssl_local.h:#define SSL_AES128GCM 0x00001000U
+./ssl_local.h:#define SSL_AES256GCM 0x00002000U
+./ssl_local.h:#define SSL_AES128CCM 0x00004000U
+./ssl_local.h:#define SSL_AES256CCM 0x00008000U
+./ssl_local.h:#define SSL_AES128CCM8 0x00010000U
+./ssl_local.h:#define SSL_AES256CCM8 0x00020000U
+./ssl_local.h:#define SSL_AESGCM (SSL_AES128GCM | SSL_AES256GCM)
+./ssl_local.h:#define SSL_AESCCM (SSL_AES128CCM | SSL_AES256CCM | SSL_AES128CCM8 | SSL_AES256CCM8)
+./ssl_local.h:#define SSL_AES (SSL_AES128 | SSL_AES256 | SSL_AESGCM | SSL_AESCCM)
+./ssl_local.h:    | SSL_AES128 | SSL_AES256 | SSL_CAMELLIA128          \
+./ssl_local.h:#define SSL_ENC_AES128_IDX 6
+./ssl_local.h:#define SSL_ENC_AES256_IDX 7
+./ssl_local.h:#define SSL_ENC_AES128GCM_IDX 12
+./ssl_local.h:#define SSL_ENC_AES256GCM_IDX 13
+./ssl_local.h:#define SSL_ENC_AES128CCM_IDX 14
+./ssl_local.h:#define SSL_ENC_AES256CCM_IDX 15
+./ssl_local.h:#define SSL_ENC_AES128CCM8_IDX 16
+./ssl_local.h:#define SSL_ENC_AES256CCM8_IDX 17
+./ssl_local.h:    unsigned char tick_aes_key[TLSEXT_TICK_KEY_LENGTH];
+./t1_lib.c:            if (cid == TLS1_CK_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256)
+./t1_lib.c:            if (cid == TLS1_CK_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384)
+./t1_lib.c:        if (cid == TLS1_CK_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256) {
+./t1_lib.c:        } else if (cid == TLS1_CK_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384) {
+./t1_lib.c:     * If Suite B, AES128 MUST use P-256 and AES256 MUST use P-384, no other
+./t1_lib.c:    if (cid == TLS1_CK_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256)
+./t1_lib.c:    if (cid == TLS1_CK_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384)
+./t1_lib.c:        case TLS1_3_CK_AES_128_GCM_SHA256:
+./t1_lib.c:        case TLS1_3_CK_AES_256_GCM_SHA384:
+./t1_lib.c:        EVP_CIPHER *aes256cbc = NULL;
+./t1_lib.c:        aes256cbc = EVP_CIPHER_fetch(sctx->libctx, "AES-256-CBC",
+./t1_lib.c:        if (aes256cbc == NULL
+./t1_lib.c:            || EVP_DecryptInit_ex(ctx, aes256cbc, NULL,
+./t1_lib.c:                   tctx->ext.secure->tick_aes_key,
+./t1_lib.c:            EVP_CIPHER_free(aes256cbc);
+./t1_lib.c:        EVP_CIPHER_free(aes256cbc);

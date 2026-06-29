@@ -1,0 +1,7 @@
+./ssl_sess.c:     * (a) ssl_get_prev_session() does lookahead into the
+./ssl_sess.c:     *     When ssl_get_prev_session() fails, statem_srvr.c calls
+./ssl_sess.c:int ssl_get_prev_session(SSL_CONNECTION *s, CLIENTHELLO_MSG *hello)
+./ssl_sess.c:     * and ssl_get_prev_session() returns as a cache miss, forcing a full
+./ssl_sess.c:     * handshake. The check is placed in ssl_get_prev_session() rather than a
+./statem/statem_srvr.c:        i = ssl_get_prev_session(s, clienthello);
+./ssl_local.h:__owur int ssl_get_prev_session(SSL_CONNECTION *s, CLIENTHELLO_MSG *hello);

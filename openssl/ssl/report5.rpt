@@ -1,0 +1,5 @@
+./ssl_sess.c:int ssl_generate_session_id(SSL_CONNECTION *s, SSL_SESSION *ss)
+./ssl_sess.c:        } else if (!ssl_generate_session_id(s, ss)) {
+./statem/statem_srvr.c:        if (!ssl_generate_session_id(s, s->session)) {
+./statem/extensions.c:                if (!ssl_generate_session_id(s, ss)) {
+./ssl_local.h:__owur int ssl_generate_session_id(SSL_CONNECTION *s, SSL_SESSION *ss);

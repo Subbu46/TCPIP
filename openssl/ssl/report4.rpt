@@ -1,0 +1,19 @@
+./d1_lib.c:const SSL3_ENC_METHOD DTLSv1_enc_data = {
+./d1_lib.c:const SSL3_ENC_METHOD DTLSv1_2_enc_data = {
+./ssl_lib.c:const SSL3_ENC_METHOD ssl3_undef_enc_method = {
+./s3_lib.c:const SSL3_ENC_METHOD SSLv3_enc_data = {
+./ssl_local.h:    const struct ssl3_enc_method *ssl3_enc; /* Extra SSLv3/TLS stuff */
+./ssl_local.h:typedef struct ssl3_enc_method {
+./ssl_local.h:} SSL3_ENC_METHOD;
+./ssl_local.h:extern const SSL3_ENC_METHOD ssl3_undef_enc_method;
+./ssl_local.h:extern const SSL3_ENC_METHOD TLSv1_enc_data;
+./ssl_local.h:extern const SSL3_ENC_METHOD TLSv1_1_enc_data;
+./ssl_local.h:extern const SSL3_ENC_METHOD TLSv1_2_enc_data;
+./ssl_local.h:extern const SSL3_ENC_METHOD TLSv1_3_enc_data;
+./ssl_local.h:extern const SSL3_ENC_METHOD SSLv3_enc_data;
+./ssl_local.h:extern const SSL3_ENC_METHOD DTLSv1_enc_data;
+./ssl_local.h:extern const SSL3_ENC_METHOD DTLSv1_2_enc_data;
+./t1_lib.c:SSL3_ENC_METHOD const TLSv1_enc_data = {
+./t1_lib.c:SSL3_ENC_METHOD const TLSv1_1_enc_data = {
+./t1_lib.c:SSL3_ENC_METHOD const TLSv1_2_enc_data = {
+./t1_lib.c:SSL3_ENC_METHOD const TLSv1_3_enc_data = {
